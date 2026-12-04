@@ -1,0 +1,139 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "@fontsource-variable/inter";
+@import "@fontsource-variable/archivo/wdth.css";
+@import "pretendard/dist/web/variable/pretendardvariable-dynamic-subset.css";
+
+/* ── 디자인 토큰 ───────────────────────────────────────────
+   White + Slate Gray 기본, Royal Blue는 주요 버튼·선택 상태에만.
+   상태 색상은 항상 텍스트 라벨과 함께 쓴다. */
+:root {
+  /* 실제 앱처럼: 쿨 그레이 바탕 위 흰 면, 잉크 텍스트.
+     DDW 포인트: 코발트(행동·선택) + 더치 오렌지(지원 신호 전용), 넓은 그로테스크 숫자. */
+  --radius: 0.75rem;
+
+  --background: #ffffff;
+  --surface: #f2f3f5;
+  --surface-strong: #e9ebef;
+  --foreground: #191b20;
+  --card: #ffffff;
+  --card-foreground: #191b20;
+  --popover: #ffffff;
+  --popover-foreground: #191b20;
+
+  --primary: #2236e6;
+  --primary-hover: #1a2bc4;
+  --primary-foreground: #ffffff;
+  --secondary: #f2f3f5;
+  --secondary-foreground: #191b20;
+  --muted: #f2f3f5;
+  --muted-foreground: #646a75;
+  --accent: #ebedff;
+  --accent-foreground: #1a2bc4;
+  --destructive: #c62a1a;
+
+  --border: #e6e8ec;
+  --input: #d3d7de;
+  --ring: #2236e6;
+
+  --signal: #ff5b14;
+  --success: #12784a;
+  --success-soft: #e6f5ed;
+  --warning: #b44400;
+  --warning-soft: #fff0e8;
+  --danger: #c62a1a;
+  --danger-soft: #fdecea;
+  --info-soft: #ebedff;
+}
+
+@theme inline {
+  --font-display: "Archivo Variable", "Pretendard Variable", Pretendard, sans-serif;
+  --font-sans: "Pretendard Variable", Pretendard, "Inter Variable", Pretendard, -apple-system, BlinkMacSystemFont,
+    "Apple SD Gothic Neo", "Malgun Gothic", system-ui, sans-serif;
+
+  --color-background: var(--background);
+  --color-surface: var(--surface);
+  --color-surface-strong: var(--surface-strong);
+  --color-signal: var(--signal);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-hover: var(--primary-hover);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-success: var(--success);
+  --color-success-soft: var(--success-soft);
+  --color-warning: var(--warning);
+  --color-warning-soft: var(--warning-soft);
+  --color-danger: var(--danger);
+  --color-danger-soft: var(--danger-soft);
+  --color-info-soft: var(--info-soft);
+
+  --radius-sm: 6px;
+  --radius-md: 8px;
+  --radius-lg: 10px;
+  --radius-xl: var(--radius);
+  --radius-2xl: 20px;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  html {
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-surface text-foreground font-sans antialiased;
+    font-size: 15px;
+    line-height: 1.6;
+    letter-spacing: -0.012em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+  }
+  h1, h2, h3 {
+    letter-spacing: -0.035em;
+  }
+  :focus-visible {
+    outline: 2px solid var(--ring);
+    outline-offset: 2px;
+  }
+  button, a, summary {
+    -webkit-tap-highlight-color: transparent;
+  }
+}
+
+@layer utilities {
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+  /* 큰 숫자: Archivo Expanded */
+  .numeral {
+    font-family: var(--font-display);
+    font-stretch: 125%;
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.04em;
+    line-height: 0.95;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
